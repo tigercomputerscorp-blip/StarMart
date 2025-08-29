@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Торговая площадка</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app-container">
+
+    <div id="welcome-screen">
+        <h1 class="welcome-title">Добро пожаловать</h1>
+        <p class="welcome-text">Войдите или зарегистрируйтесь, чтобы продолжить</p>
+        <div class="form-group">
+            <label for="username">Имя пользователя (никнейм):</label>
+            <input type="text" id="username" placeholder="Введите свой никнейм">
+        </div>
+        <div class="form-group">
+            <label for="password">Пароль:</label>
+            <input type="password" id="password" placeholder="Придумайте пароль">
+        </div>
+        <button class="menu-button" id="start-button">Начать</button>
+        <p class="support-text">Служба поддержки — <a href="https://t.me/iqccue" target="_blank">@iqccue</a></p>
+        <button class="rules-button" id="rules-button">Правила</button>
+    </div>
+
+    <div id="rules-page" class="tab-content" style="display: none;">
+        <h2>Правила</h2>
+        <div class="rules-content">
+            <p><strong>1. Правила публикации предложений и отзывов</strong></p>
+            <p><strong>Что запрещено:</strong><br>Мы ценим чистоту и порядок. Поэтому, пожалуйста, не публикуйте спам в виде повторяющихся объявлений о продаже или отзывов. Каждое ваше предложение и каждый отзыв должны быть уникальными и ценными для сообщества. Если у вас есть несколько предложений, сгруппируйте их в одно, чтобы не создавать беспорядок.</p>
+            <p><strong>Почему это важно:</strong><br>Мы хотим, чтобы поиск и обмен опытом был простым и удобным для всех. Постоянные повторы объявлений мешают другим пользователям найти нужную информацию и создают негативное впечатление.</p>
+
+            <p><strong>2. Правила общения и поведения</strong></p>
+            <p><strong>Что запрещено:</strong><br>Мы поддерживаем атмосферу взаимного уважения. Любые формы агрессии, оскорбления, неуважительные комментарии, а также любые угрозы в адрес других пользователей строго запрещены. Отзывы и описания ваших предложений должны быть конструктивными и нейтральными.</p>
+            <p><strong>Почему это важно:</strong><br>Наше сообщество — это место для здорового и позитивного взаимодействия. Уважение — основа для открытого общения и доверия.</p>
+
+            <p><strong>3. Правила честной торговли</strong></p>
+            <p><strong>Что запрещено:</strong><br>Мы создали эту платформу для честного обмена и продажи. Любые попытки мошенничества, обмана или недобросовестных действий в отношении других пользователей будут строго пресекаться.</p>
+            <p><strong>Почему это важно:</strong><br>Честность — наш главный приоритет. Мы заботимся о безопасности и благополучии всех пользователей. Нарушение этого правила приведёт к немедленной и бессрочной блокировке аккаунта.</p>
+
+            <p><strong>4. Правила безопасности</strong></p>
+            <p><strong>Что запрещено:</strong><br>Мы заботимся о вашей безопасности и хотим, чтобы вы чувствовали себя защищёнными. Любые угрозы другим пользователям с целью получения выгоды, шантаж, вымогательство, и прочие попытки давления запрещены. Если вы столкнулись с подобным, немедленно сообщите нам.</p>
+            <p><strong>Почему это важно:</strong><br>Мы стремимся создать безопасное пространство, где каждый может чувствовать себя уверенно. Наша цель — защитить каждого члена сообщества от нежелательных и опасных ситуаций.</p>
+        </div>
+        <button class="menu-button" id="back-to-welcome-button">Назад</button>
+    </div>
+
+    <div id="main-content" style="display: none;">
+        <div class="main-menu" id="main-menu">
+            <button class="menu-button" id="buy-button">Купить</button>
+            <button class="menu-button" id="sell-button">Продать</button>
+            <button class="menu-button" id="my-listings-button">Мои предложения</button>
+            <button class="menu-button" id="profile-button">Профиль</button>
+            <button class="menu-button" id="admin-panel-button" style="display: none;">Админ-панель</button>
+        </div>
+
+        <div id="buy-tab" class="tab-content" style="display: none;">
+            <h2>Купить</h2>
+            <div id="listings-container"></div>
+        </div>
+
+        <div id="sell-tab" class="tab-content" style="display: none;">
+            <h2>Продать</h2>
+            <form id="listing-form">
+                <div class="form-group">
+                    <label for="quantity">Количество:</label>
+                    <input type="number" id="quantity" placeholder="Введите количество" required>
+                </div>
+                <div class="form-group">
+                    <label for="price">Цена:</label>
+                    <input type="number" id="price" placeholder="Введите цену за единицу" required>
+                </div>
+                <div class="form-group">
+                    <label for="currency">Валюта:</label>
+                    <select id="currency" required>
+                        <option value="usd">USD</option>
+                        <option value="rub">RUB</option>
+                        <option value="eur">EUR</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="payment-method">Метод оплаты:</label>
+                    <select id="payment-method" required>
+                        <option value="card">Банковская карта</option>
+                        <option value="crypto">Криптовалюта</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="sale-method">Способ продажи:</label>
+                    <select id="sale-method" required>
+                        <option value="safe-deal">Гарант</option>
+                        <option value="directly">Напрямую</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="description">Описание:</label>
+                    <textarea id="description" placeholder="Опишите ваше предложение" required></textarea>
+                </div>
+                <button type="submit" class="submit-button">Опубликовать</button>
+            </form>
+        </div>
+
+        <div id="my-listings-tab" class="tab-content" style="display: none;">
+            <h2>Мои предложения</h2>
+            <div id="my-listings-container"></div>
+        </div>
+
+        <div id="profile-tab" class="tab-content" style="display: none;">
+            <h2>Профиль</h2>
+            <div id="profile-info-container"></div>
+            <h3>Мои отзывы</h3>
+            <div id="my-reviews-list"></div>
+        </div>
+
+        <div id="admin-panel-tab" class="tab-content" style="display: none;">
+            <h2>Админ-панель</h2>
+            <div class="admin-menu">
+                <button class="menu-button" id="admin-listings-button">Предложения</button>
+                <button class="menu-button" id="admin-reviews-button">Отзывы</button>
+                <button class="menu-button" id="admin-users-button">Пользователи</button>
+            </div>
+            <div id="admin-content-container"></div>
+        </div>
+    </div>
+
+    <div id="listing-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close" id="listing-modal-close-button">&times;</span>
+            <div id="modal-details"></div>
+        </div>
+    </div>
+
+    <div id="user-profile-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close" id="user-profile-modal-close-button">&times;</span>
+            <div id="user-profile-info-container"></div>
+            <div id="user-profile-listings-container"></div>
+            <div id="user-profile-reviews-container"></div>
+            <div id="user-review-form-container"></div>
+        </div>
+    </div>
+
+    <div id="admin-user-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close" id="admin-user-modal-close-button">&times;</span>
+            <div id="admin-user-info"></div>
+            <form id="ban-form">
+                <div class="form-group">
+                    <label for="ban-reason">Причина бана:</label>
+                    <select id="ban-reason" required>
+                        <option value="">Выберите причину...</option>
+                        <option value="spam">Спам (48 часов)</option>
+                        <option value="inappropriate_behavior">Некорректное поведение (24 часа)</option>
+                        <option value="fraud">Мошенничество (постоянно)</option>
+                        <option value="custom">Другое (укажите срок ниже)</option>
+                    </select>
+                </div>
+                <div class="form-group" id="ban-duration-group">
+                    <label for="ban-duration">Срок бана (в часах):</label>
+                    <input type="number" id="ban-duration" required placeholder="Введите количество часов">
+                </div>
+                <button type="submit" class="submit-button">Заблокировать</button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="mobile-nav" class="mobile-nav" style="display:none;">
+        <button class="mobile-nav-button" id="mobile-buy-button">Купить</button>
+        <button class="mobile-nav-button" id="mobile-sell-button">Продать</button>
+        <button class="mobile-nav-button" id="mobile-my-listings-button">Мои</button>
+        <button class="mobile-nav-button" id="mobile-profile-button">Профиль</button>
+    </div>
+
+</div> <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
